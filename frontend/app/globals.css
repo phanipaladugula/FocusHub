@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Instrument Sans", "Segoe UI", sans-serif;
+  --font-display: "Sora", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #111827;
+  background:
+    radial-gradient(circle at top left, rgba(255, 122, 89, 0.16), transparent 25%),
+    linear-gradient(180deg, #fcfffe 0%, #eef8ff 100%);
+  min-height: 100vh;
+}
+
+* {
+  border-color: #e5e7eb;
+}
+

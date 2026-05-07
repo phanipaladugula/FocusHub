@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: focushub-api
+    env: docker
+    rootDir: backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: APP_FRONTEND_URL
+        value: https://focushub.vercel.app
+      - key: APP_JWT_SECRET
+        sync: false
