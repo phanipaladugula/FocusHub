@@ -38,7 +38,7 @@ export function MediaPanel({
   const [error, setError] = useState("");
   const [showLeaveDialog, setShowLeaveDialog] = useState(false);
   const [remoteStreams, setRemoteStreams] = useState<Record<string, MediaStream>>({});
-  const [mediaStatuses, setMediaStatuses] = useState<Record<string, { cameraOn: boolean; micOn: boolean; screenSharing: boolean }>>({});
+  const [mediaStatuses, setMediaStatuses] = useState<Record<string, { cameraOn: boolean; micOn: boolean; screenSharing: boolean; speaking: boolean }>>({});
   const peerConnectionsRef = useRef<Map<string, RTCPeerConnection>>(new Map());
   const pendingCandidatesRef = useRef<Map<string, RTCIceCandidateInit[]>>(new Map());
   const volumeAnalyzerRef = useRef<AnalyserNode | null>(null);

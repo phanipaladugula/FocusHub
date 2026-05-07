@@ -1,6 +1,11 @@
 import { AuthResponse, AnalyticsResponse, ChatMessage, PublicUserProfile, Room, TimerState, UpdateProfilePayload, UserProfile } from "@/lib/types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api";
+function normalizeApiBaseUrl(value?: string) {
+  const raw = (value ?? "http://localhost:8080").trim().replace(/\/+$/, "");
+  return raw.endsWith("/api") ? raw : `${raw}/api`;
+}
+
+const API_URL = normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_URL);
 
 type RequestOptions = RequestInit & { token?: string };
 
